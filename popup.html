@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Claude Usage</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="header-top">
+            <h1 data-i18n="appTitle">Uso de Claude</h1>
+            <div class="theme-select-wrapper">
+                <div class="theme-icon">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20Z" fill="currentColor"/></svg>
+                </div>
+                <select id="themeSelect">
+                    <option value="system" data-i18n="themeSystem">Sistema</option>
+                    <option value="dark" data-i18n="themeDark">Oscuro</option>
+                    <option value="light" data-i18n="themeLight">Claro</option>
+                </select>
+                <div class="select-icon">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-refresh">
+            <p id="lastUpdatedText">Última actualización: hace un momento</p>
+            <button id="btnRefresh" aria-label="Actualizar límites de uso">
+                <div style="width: 14px; height: 14px; display: flex; align-items: center; justify-content: center;">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink: 0;"><path d="M10.386 2.51A7.5 7.5 0 1 1 5.499 4H3a.5.5 0 0 1 0-1h3.5a.5.5 0 0 1 .49.402L7 3.5V7a.5.5 0 0 1-1 0V4.879a6.5 6.5 0 1 0 4.335-1.37L10 3.5l-.1-.01a.5.5 0 0 1 .1-.99z"></path></svg>
+                </div>
+            </button>
+        </div>
+        
+        <div class="loading" id="loading" data-i18n="loadingWait">Esperando cargar Claude...</div>
+        
+        <!-- Sesión Actual -->
+        <div class="usage-block" id="blockSession" style="display: none;">
+            <div class="usage-header">
+                <div>
+                    <div class="usage-title" data-i18n="sessionTitle">Sesión Actual</div>
+                    <div class="usage-subtitle" id="timeSession">Se restablece en...</div>
+                </div>
+                <div class="usage-percent" id="pctTextSession">0% usado</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="fillSession"></div>
+            </div>
+        </div>
+
+        <!-- Límites Semanales -->
+        <div class="usage-block" id="blockWeekly" style="display: none;">
+            <div class="usage-header">
+                <div>
+                    <div class="usage-title" id="titleWeekly" data-i18n="weeklyTitle">Límite semanal</div>
+                    <div class="usage-subtitle" id="timeWeekly">Se restablece el...</div>
+                </div>
+                <div class="usage-percent" id="pctTextWeekly">0% usado</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="fillWeekly"></div>
+            </div>
+        </div>
+
+        <!-- Uso Adicional -->
+        <div class="usage-block" id="blockExtra" style="display: none;">
+            <div class="usage-header">
+                <div>
+                    <div class="usage-title" id="usdGastado">USD 0.00 gastado</div>
+                    <div class="usage-subtitle" id="timeExtra">Límite de gasto mensual</div>
+                </div>
+                <div class="usage-percent" id="pctTextExtra">0% usado</div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="fillExtra"></div>
+            </div>
+            <div class="extra-limit-info" id="extraLimitValue">USD 0</div>
+        </div>
+        
+        <div class="footer-link">
+            <a href="#" id="fullUsageLink"><span data-i18n="footerLink">Ir a uso completo</span> 
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px; transform: translateY(2px);"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+</html>

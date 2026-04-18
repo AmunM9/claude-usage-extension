@@ -1,0 +1,249 @@
+:root, [data-theme="dark"] {
+  /* Dark Mode values */
+  --bg-color: #1E1E1E;
+  --text-main: #ffffff;
+  --text-muted: #888885;
+  --btn-hover-color: #ffffff;
+  --progress-bg: #444444;
+  --progress-fill: #d97757;
+  --border-color: #333333;
+}
+
+[data-theme="light"] {
+  /* Light Mode values */
+  --bg-color: #faf9f5;
+  --text-main: #1f1e1d;
+  --text-muted: #b1ada1;
+  --btn-hover-color: #000000;
+  --progress-bg: #e0e0e0;
+  --progress-fill: #c15f3c;
+  --border-color: #e5e3dc;
+}
+
+body {
+  width: 400px;
+  margin: 0;
+  padding: 0;
+  font-family: "Styrene B", "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+  padding: 24px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.header-top h1 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.header-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+#lastUpdatedText {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+#btnRefresh {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-main);
+  opacity: 0.7;
+  padding: 4px;
+  display: inline-flex;
+  border-radius: 4px;
+  transition: opacity 0.2s, color 0.2s, transform 0.3s;
+}
+
+#btnRefresh:hover {
+  opacity: 1;
+  color: var(--btn-hover-color);
+}
+
+#btnRefresh:active {
+  transform: rotate(45deg);
+}
+
+#btnRefresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin svg {
+  animation: spin 1s linear infinite;
+}
+
+/* Theme Select Dropdown */
+.theme-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-icon {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.theme-select-wrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 4px 28px 4px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.theme-select-wrapper select:hover {
+  background-color: var(--border-color);
+}
+
+.theme-select-wrapper select option {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+.select-icon {
+  position: absolute;
+  right: 8px;
+  pointer-events: none;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.footer-link {
+  margin-top: 32px;
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-link a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+
+.footer-link a:hover {
+  color: var(--progress-fill);
+}
+
+.loading {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.usage-block {
+  margin-bottom: 24px;
+}
+
+.usage-block:last-child {
+  margin-bottom: 0;
+}
+
+.usage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.usage-title {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.usage-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.usage-percent {
+  font-size: 14px;
+  color: var(--text-muted);
+  padding-left: 14px;
+  border-left: 1px solid var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: var(--progress-bg);
+  border-radius: 4px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--progress-fill);
+  border-radius: 4px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* Solo para dark mode, el track es color de fondo y el relleno más visible */
+[data-theme="dark"] .progress-bar {
+  background-color: transparent;
+  border: 1px solid var(--progress-bg);
+}
+
+.extra-limit-container {
+  margin-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-adjust {
+  background: transparent;
+  border: 1px solid var(--text-muted);
+  color: var(--text-main);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
