@@ -2,6 +2,8 @@
 
 Una extensión minimalista para Google Chrome que monitoriza de manera local los límites y cuotas de uso de las cuentas de Anthropic (Claude.ai).
 
+**INSTALA LA EXTENSIÓN OFICIAL AQUÍ**: https://bit.ly/4dih8Ns
+
 ## Instalación en modo desarrollador
 
 1. Clona o descarga este repositorio y extrae la carpeta principal.
